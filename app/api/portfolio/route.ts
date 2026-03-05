@@ -8,7 +8,7 @@ export async function GET() {
     const investments = await prisma.investment.findMany({ orderBy: { buyDate: 'desc' } })
     if (investments.length === 0) return NextResponse.json({ investments: [], summary: null })
 
-    const symbols = [...new Set(investments.map(i => i.symbol))]
+    const symbols = Array.from(new Set(investments.map(i => i.symbol)))
     const [quotes, inrRate] = await Promise.all([getMultipleQuotes(symbols), getUSDtoINR()])
     const quoteMap = Object.fromEntries(quotes.map(q => [q.symbol, q]))
 

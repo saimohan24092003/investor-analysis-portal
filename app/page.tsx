@@ -7,7 +7,7 @@ interface Quote {
   symbol: string; name: string; price: number; priceINR: number
   changePercent: number; change: number; volume: number
   fiftyTwoWeekHigh: number; fiftyTwoWeekLow: number
-  peRatio?: number; marketCap?: number
+  peRatio?: number; marketCap?: number; exchange?: string
 }
 interface PortfolioSummary {
   totalInvested: number; totalValue: number; totalPnL: number
