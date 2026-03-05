@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL")
+}
+
+model Investment {
+  id          Int      @id @default(autoincrement())
+  symbol      String
+  companyName String
+  buyPrice    Float
+  quantity    Float
+  buyDate     DateTime
+  category    String
+  notes       String?
+  currency    String   @default("INR")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([symbol])
+  @@index([category])
+}
+
+model ChatMessage {
+  id        Int      @id @default(autoincrement())
+  role      String
+  content   String
+  sources   String?
+  sessionId String
+  createdAt DateTime @default(now())
+
+  @@index([sessionId])
+}
+
+model WatchlistItem {
+  id        Int      @id @default(autoincrement())
+  symbol    String   @unique
+  name      String
+  category  String
+  createdAt DateTime @default(now())
+}
